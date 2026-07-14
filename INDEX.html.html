@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HWS CREPE - المنيو الرقمي الفاخر</title>
+    <!-- Bootstrap 5 CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css For smooth animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary-color: #d9534f; /* لون الهوية الأحمر */
+            --accent-color: #f0ad4e; /* اللون البرتقالي الداعم */
+            --dark-color: #1a1a1a;
+            --bg-light: #f4f6f8;
+            --card-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--dark-color);
+            padding-bottom: 90px; /* لترك مساحة لسلة المشتريات العائمة */
+        }
+
+        /* غطاء الهيدر الفاخر - مثل Menucraft */
+        .cover-wrapper {
+            position: relative;
+            height: 220px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80') center/cover;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .brand-logo {
+            width: 75px;
+            height: 75px;
+            border-radius: 18px;
+            border: 3px solid white;
+            object-fit: cover;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* شريط البحث */
+        .search-container {
+            margin-top: -20px;
+            position: relative;
+            z-index: 10;
+            padding: 0 15px;
+        }
+        .search-input {
+            border: none;
+            border-radius: 30px;
+            padding: 12px 25px 12px 45px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .search-input:focus {
+            box-shadow: 0 4px 25px rgba(217, 83, 79, 0.2);
+            border: 1px solid var(--primary-color);
+            outline: none;
+        }
+        .search-icon {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        /* شريط التصنيفات الأفقي المتحرك - مطابق لـ Menucraft */
+        .categories-scroller {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 15px 5px;
+            scrollbar-width: none; /* إخفاء شريط التمرير لفايرفوكس */
+        }
+        .categories-scroller::-webkit-scrollbar {
+            display: none; /* إخفاء شريط التمرير لكروم وسفاري */
+        }
+        .category-pill {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            color: #555;
+            padding: 10px 18px;
+            border-radius: 50px;
+            margin-left: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+        }
+        .category-pill i {
+            margin-left: 8px;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+        .category-pill.active {
+            background-color: var(--primary-color);
+            color: white !important;
+            box-shadow: 0 6px 15px rgba(217, 83, 79, 0.3);
+        }
+        .category-pill.active i {
+            color: white;
+        }
+
+        /* كروت المنتجات الجذابة */
+        .menu-item-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .item-img-container {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+        }
+        .item-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .menu-item-card:hover .item-img-container img {
+            transform: scale(1.06);
+        }
+        .item-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .price-tag {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .add-to-cart-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(217,83,79,0.3);
+            transition: all 0.2s;
+        }
+        .add-to-cart-btn:hover {
+            background: #be3e3a;
+            transform: scale(1.1);
+        }
+
+        /* تصميم قسم الإضافات وجدول الأسعار */
+        .addon-table-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: none;
+        }
+
+        /* سلة المشتريات العائمة التفاعلية في الأسفل */
+        .cart-bar-floating {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: var(--dark-color);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cart-bar-floating:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+        }
+
+        /* شكل مخصص وممتاز للـ Modal (النافذة التفصيلية للمنتج) */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+        }
+        .modal-header-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. غطاء الهيدر الفاخر والمعلومات -->
+    <div class="cover-wrapper">
+        <div class="d-flex align-items-center w-100">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80" alt="Logo" class="brand-logo me-3">
+            <div>
+                <h1 class="h4 fw-bold mb-1">مطعم هاوس كريب | HWS CREPE</h1>
+                <p class="small text-white-50 mb-0"><i class="fas fa-clock me-1 text-warning"></i> مفتوح الآن • خدمة سريعة ومميزة</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. شريط البحث الذكي -->
+    <div class="container search-container">
+        <div class="position-relative">
+            <input type="text" class="form-control search-input" id="searchMenu" placeholder="ابحث عن وجبتك المفضلة...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+    </div>
+
+    <!-- 3. شريط التصنيفات الأفقي المتحرك (انسيابي وسلس للتصفح بالهاتف) -->
+    <div class="container mt-4">
+        <div class="categories-scroller">
+            <a href="#crepe" class="category-pill active" onclick="activateCategory(this)"><i class="fas fa-cookie-bite"></i> الكريب</a>
+            <a href="#sandwiches" class="category-pill" onclick="activateCategory(this)"><i class="fas fa-hamburger"></i> السندوتشات</a>
+            <a href="#pies" class="category-pill" onclick="activateCategory(this)"><i class="fas fa-pizza-slice"></i> الفطائر</a>
+            <a href="#drinks" class="category-pill" onclick="activateCategory(this)"><i class="fas fa-blender"></i> العصائر والفواكه</a>
+            <a href="#addons" class="category-pill" onclick="activateCategory(this)"><i class="fas fa-plus-circle"></i> الإضافات</a>
+        </div>
+    </div>
+
+    <!-- محتوى الأقسام والوجبات -->
+    <main class="container mt-4">
+
+        <!-- ================= قسم الكريب ================= -->
+        <section id="crepe" class="menu-section py-3">
+            <h3 class="fw-bold mb-3 d-flex align-items-center"><span class="badge bg-danger me-2"></span> قسم الكريب</h3>
+            <div class="row g-3">
+                <!-- الوجبة الأولى -->
+                <div class="col-6 col-md-4">
+                    <div class="menu-item-card" onclick="openProductModal('كريب سوبر كرانشي حار', 'قطع الدجاج المقرمشة الحارة مع الموزاريلا، الزيتون، الفلفل وصوص المايونيز والكاتشب.', 85, 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80')">
+                        <div class="item-img-container">
+                            <span class="item-badge">الأكثر طلباً 🔥</span>
+                            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80" alt="كريب سوبر كرانشي">
+                        </div>
+                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate">كريب سوبر كرانشي حار</h6>
+                                <p class="small text-muted mb-2 text-truncate-2">دجاج مقرمش حار وموزاريلا فريش</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price-tag">85 ج.م</span>
+                                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('كريب سوبر كرانشي', 85)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- الوجبة الثانية -->
+                <div class="col-6 col-md-4">
+                    <div class="menu-item-card" onclick="openProductModal('كريب مكس جبن هاوس', 'مزيج فاخر من الشيدر، الرومي، الكيري، والموزاريلا مع الفلفل الألوان.', 70, 'https://images.unsplash.com/photo-1621961401344-f137ab7485dd?auto=format&fit=crop&w=500&q=80')">
+                        <div class="item-img-container">
+                            <img src="https://images.unsplash.com/photo-1621961401344-f137ab7485dd?auto=format&fit=crop&w=500&q=80" alt="كريب جبن">
+                        </div>
+                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate">كريب مكس جبن هاوس</h6>
+                                <p class="small text-muted mb-2 text-truncate-2">تشكيلة أجبان غنية بنكهة رائعة</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price-tag">70 ج.م</span>
+                                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('كريب مكس جبن', 70)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم السندوتشات ================= -->
+        <section id="sandwiches" class="menu-section py-4">
+            <h3 class="fw-bold mb-3 d-flex align-items-center"><span class="badge bg-danger me-2"></span> قسم السندوتشات</h3>
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <div class="menu-item-card" onclick="openProductModal('سندوتش برجر هاوس دبل', 'شريحتين لحم بقري مشوي مع جبن شيدر وصوص بيج تاستي.', 90, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80')">
+                        <div class="item-img-container">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="برجر">
+                        </div>
+                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate">برجر هاوس دبل</h6>
+                                <p class="small text-muted mb-2 text-truncate-2">لحم بلدي مشوي ومتبل بخلطتنا</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price-tag">90 ج.م</span>
+                                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('برجر هاوس دبل', 90)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم الفطائر ================= -->
+        <section id="pies" class="menu-section py-4">
+            <h3 class="fw-bold mb-3 d-flex align-items-center"><span class="badge bg-danger me-2"></span> قسم الفطائر</h3>
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <div class="menu-item-card" onclick="openProductModal('فطيرة سجق بلدي ومكس جبن', 'فطير شرقي غني بالسجق والموزاريلا والخضار الطازج.', 110, 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80')">
+                        <div class="item-img-container">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="فطيرة سجق">
+                        </div>
+                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate">فطيرة سجق بلدي ومكس جبن</h6>
+                                <p class="small text-muted mb-2 text-truncate-2">فطير شرقي مورق بالسمن البلدي</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price-tag">110 ج.م</span>
+                                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('فطيرة سجق بلدي', 110)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم العصائر والفواكه ================= -->
+        <section id="drinks" class="menu-section py-4">
+            <h3 class="fw-bold mb-3 d-flex align-items-center"><span class="badge bg-danger me-2"></span> العصائر والفواكه الطازجة</h3>
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <div class="menu-item-card" onclick="openProductModal('كوكتيل HWS المميز', 'قطع فواكه موسمية مع عصير فريش وطبقة أيس كريم كرز.', 50, 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=500&q=80')">
+                        <div class="item-img-container">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=500&q=80" alt="كوكتيل">
+                        </div>
+                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate">كوكتيل HWS المميز</h6>
+                                <p class="small text-muted mb-2 text-truncate-2">قطع فواكه غنية مع آيس كريم</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price-tag">50 ج.م</span>
+                                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('كوكتيل HWS', 50)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم الإضافات الجانبية ================= -->
+        <section id="addons" class="menu-section py-4">
+            <h3 class="fw-bold mb-3 d-flex align-items-center"><span class="badge bg-danger me-2"></span> قسم الإضافات</h3>
+            <div class="card addon-table-card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <tbody>
+                                <tr class="p-3">
+                                    <td class="ps-3">
+                                        <h6 class="fw-bold mb-1">زيادة جبنة موزاريلا</h6>
+                                        <p class="small text-muted mb-0">طبقة موزاريلا مطاطية إضافية</p>
+                                    </td>
+                                    <td class="text-danger fw-bold text-center">15 ج.م</td>
+                                    <td class="pe-3 text-start">
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="addToCart('زيادة جبنة موزاريلا', 15)"><i class="fas fa-plus"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3">
+                                        <h6 class="fw-bold mb-1">بطاطس فارم فريتس</h6>
+                                        <p class="small text-muted mb-0">باكيت بطاطس مقرمشة متبلة</p>
+                                    </td>
+                                    <td class="text-danger fw-bold text-center">20 ج.م</td>
+                                    <td class="pe-3 text-start">
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="addToCart('بطاطس فارم فريتس', 20)"><i class="fas fa-plus"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 4. سلة المشتريات العائمة التفاعلية في الأسفل (تظهر تلقائياً بمجرد الإضافة) -->
+    <div class="cart-bar-floating animate__animated animate__fadeInUp d-none" id="cartBar" onclick="showCartModal()">
+        <div class="d-flex align-items-center">
+            <span class="badge bg-danger rounded-circle p-2 me-2" id="cartCount" style="width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center;">0</span>
+            <span class="small">الطلبات في السلة</span>
+        </div>
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2" id="cartTotal">0 ج.م</span>
+            <i class="fas fa-shopping-bag text-warning fs-5"></i>
+        </div>
+    </div>
+
+    <!-- 5. النافذة التفصيلية للمنتج (Modal) عند الضغط على الكارت -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header-img" id="modalImg">
+                    <button class="modal-close-btn" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body p-4">
+                    <h5 class="fw-bold" id="modalTitle">اسم المنتج</h5>
+                    <p class="text-muted small" id="modalDesc">تفاصيل ووصف المنتج والخلطة السحرية.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <span class="h4 fw-bold text-danger" id="modalPrice">0 ج.م</span>
+                        <button class="btn btn-danger rounded-pill px-4" id="modalBtn" onclick="addFromModal()"><i class="fas fa-plus me-1"></i> أضف للطلب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. نافذة سلة المشتريات النهائية وإرسال الطلب عبر واتساب -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fas fa-shopping-basket text-danger me-2"></i> سلة طلباتك</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItemsList" class="mb-3">
+                        <!-- تضاف عناصر السلة هنا تلقائياً -->
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold">الإجمالي النهائي:</span>
+                        <span class="h5 fw-bold text-danger" id="cartModalTotal">0 ج.م</span>
+                    </div>
+                    <!-- مدخل اسم العميل ورقم الطاولة أو التوصيل -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">الاسم الكريم:</label>
+                        <input type="text" id="customerName" class="form-control rounded-3" placeholder="اكتب اسمك هنا">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">طريقة الاستلام:</label>
+                        <select id="orderType" class="form-select rounded-3">
+                            <option value="توصيل للمنزل">دليفري (توصيل)</option>
+                            <option value="استلام من المطعم">تيك أواي (استلام)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button class="btn btn-success w-100 rounded-pill py-2 fw-bold" onclick="sendToWhatsApp()"><i class="fab fa-whatsapp me-2"></i> إرسال الطلب عبر واتساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- أكواد جافا سكريبت التفاعلية المتقدمة للتأثيرات والسلة -->
+    <script>
+        // تفعيل التنقل الانسيابي بين الأقسام وحفظ حالة النشاط في الكلاس
+        function activateCategory(element) {
+            document.querySelectorAll('.category-pill').forEach(pill => pill.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // محاكاة شريط البحث السريع
+        document.getElementById('searchMenu').addEventListener('input', function(e) {
+            let filter = e.target.value.toLowerCase();
+            let cards = document.querySelectorAll('.menu-item-card');
+            
+            cards.forEach(card => {
+                let title = card.querySelector('.fw-bold').textContent.toLowerCase();
+                if(title.includes(filter)) {
+                    card.closest('.col-6').style.display = 'block';
+                } else {
+                    card.closest('.col-6').style.display = 'none';
+                }
+            });
+        });
+
+        // إدارة سلة المشتريات التفاعلية
+        let cart = [];
+        let tempItem = {}; // لحفظ عنصر المودال المؤقت
+
+        function addToCart(name, price) {
+            let item = cart.find(i => i.name === name);
+            if(item) {
+                item.qty += 1;
+            } else {
+                cart.push({name: name, price: price, qty: 1});
+            }
+            updateCartUI();
+            
+            // تأثير حركي خفيف على السلة العائمة
+            const cartBar = document.getElementById('cartBar');
+            cartBar.classList.add('animate__pulse');
+            setTimeout(() => cartBar.classList.remove('animate__pulse'), 500);
+        }
+
+        function updateCartUI() {
+            const cartBar = document.getElementById('cartBar');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            let totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            let totalPrice = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+
+            if (totalQty > 0) {
+                cartBar.classList.remove('d-none');
+                cartCount.textContent = totalQty;
+                cartTotal.textContent = totalPrice + ' ج.م';
+            } else {
+                cartBar.classList.add('d-none');
+            }
+        }
+
+        // تفاصيل المودال
+        function openProductModal(name, desc, price, img) {
+            tempItem = { name, price };
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalPrice').textContent = price + ' ج.م';
+            document.getElementById('modalImg').style.backgroundImage = `url('${img}')`;
+            
+            let myModal = new bootstrap.Modal(document.getElementById('productModal'));
+            myModal.show();
+        }
+
+        function addFromModal() {
+            addToCart(tempItem.name, tempItem.price);
+            bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+        }
+
+        // عرض السلة وإدارتها
+        function showCartModal() {
+            let listContainer = document.getElementById('cartItemsList');
+            listContainer.innerHTML = '';
+            
+            cart.forEach((item, index) => {
+                listContainer.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded-3">
+                        <div>
+                            <span class="fw-bold">${item.name}</span>
+                            <span class="text-muted d-block small">${item.price} ج.م</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-sm btn-outline-secondary rounded-circle px-2" onclick="changeQty(${index}, -1)">-</button>
+                            <span class="mx-3 fw-bold">${item.qty}</span>
+                            <button class="btn btn-sm btn-outline-secondary rounded-circle px-2" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            let totalPrice = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            document.getElementById('cartModalTotal').textContent = totalPrice + ' ج.م';
+
+            let cartModal = new bootstrap.Modal(document.getElementById('cartModal'));
+            cartModal.show();
+        }
+
+        function changeQty(index, change) {
+            cart[index].qty += change;
+            if(cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+            showCartModal();
+        }
+
+        // توليد رابط الواتساب وإرسال الطلب بطريقة منظمة ومبهرة
+        function sendToWhatsApp() {
+            let name = document.getElementById('customerName').value.trim();
+            let orderType = document.getElementById('orderType').value;
+            
+            if(!name) {
+                alert('فضلاً، يرجى كتابة اسمك الكريم لتأكيد طلبك!');
+                return;
+            }
+
+            let message = `*طلب جديد من منيو HWS CREPE 🧺*\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `🛵 *نوع الاستلام:* ${orderType}\n`;
+            message += `-------------------------\n`;
+            
+            cart.forEach(item => {
+                message += `• *${item.name}* (العدد: ${item.qty}) -> ${item.price * item.qty} ج.م\n`;
+            });
+            
+            let totalPrice = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            message += `-------------------------\n`;
+            message += `💰 *الإجمالي النهائي:* ${totalPrice} ج.م`;
+
+            let encodedText = encodeURIComponent(message);
+            let whatsappPhone = "201000000000"; // استبدل هذا الرقم برقم الواتساب الحقيقي للمطعم مع رمز الدولة
+            
+            window.open(`https://wa.me/${whatsappPhone}?text=${encodedText}`, '_blank');
+        }
+    </script>
+</body>
+</html>
